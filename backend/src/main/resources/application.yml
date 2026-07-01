@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-review-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ai_review}
+    username: ${SPRING_DATASOURCE_USERNAME:ai_review}
+    password: ${SPRING_DATASOURCE_PASSWORD:ai_review}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+github:
+  app:
+    app-id: ${GITHUB_APP_ID:}
+    webhook-secret: ${GITHUB_WEBHOOK_SECRET:}
+    private-key-path: ${GITHUB_PRIVATE_KEY_PATH:}
+    api-base-url: ${GITHUB_API_BASE_URL:https://api.github.com}
+
+ai-review:
+  queue:
+    name: ${AI_REVIEW_QUEUE_NAME:review-jobs}
+  internal:
+    token: ${AI_REVIEW_INTERNAL_TOKEN:}
+
+logging:
+  pattern:
+    level: "%5p [%X{traceId:-},%X{reviewRunId:-}]"
+

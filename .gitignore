@@ -1,0 +1,17 @@
+.env
+.DS_Store
+target/
+build/
+dist/
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.iml
+*.log
+*.egg-info/
+*.egg-info/
